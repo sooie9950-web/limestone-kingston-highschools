@@ -37,7 +37,7 @@ for s in data["schools"]:
         try:
             n = int(str(size).replace(",", "").replace("명", "").strip())
             if n <= 250:
-                tags.append("작은 학교")
+                tags.append("초등학교")
         except Exception:
             pass
         if "7~8" in item["grades"]:
@@ -59,8 +59,7 @@ html = """<!DOCTYPE html>
 <meta property="og:image" content="https://sooie9950-web.github.io/limestone-kingston-highschools/images/kss.jpg">
 <meta property="og:url" content="https://sooie9950-web.github.io/limestone-kingston-highschools/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="캐나다 킹스턴 라임스톤 교육청 공립학교 26곳 총정리, 지도와 SLC 이동시간, 학년 계산">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta name="description" content="캐나다 킹스턴 라임스톤 교육청 공립학교 25곳 총정리, 지도와 SLC 이동시간, 학년 계산">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:#F2F4F6;color:#191F28}
@@ -139,7 +138,8 @@ footer{color:#6B7684;font-size:14px;margin-top:40px;line-height:1.8}
 <section>
 <h2>지도에서 위치 확인</h2>
 <p class="note">학교 카드의 "지도에서 보기"를 누르거나 지도 마커를 선택하면, St. Lawrence College 킹스턴 캠퍼스까지 차량·도보·대중교통 시간과 거리를 보여줍니다. 이동시간은 SLC 출발 기준 조회값이며 대중교통은 시간표에 따라 달라질 수 있습니다.</p>
-<div id="map"></div>
+<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="chip active" data-mode="d">🚗 차량</button><button class="chip" data-mode="w">🚶 도보</button><button class="chip" data-mode="r">🚌 대중교통</button></div>
+<iframe id="gmap" style="width:100%;height:460px;border:0;border-radius:24px" loading="lazy" src="https://maps.google.com/maps?q=Kingston%2C%20Ontario&z=12&output=embed"></iframe>
 <div class="detail" id="detail">학교를 선택해 주세요.</div>
 </section>
 
@@ -180,11 +180,10 @@ footer{color:#6B7684;font-size:14px;margin-top:40px;line-height:1.8}
 </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DATA = __PAYLOAD__;
 let level='elementary', filter='전체', selected=null;
-const filtersByLevel={secondary:['전체','IB','AP','프랑스어 몰입','ESL','SHSM','예술·컴퓨터'],elementary:['전체','프랑스어 몰입','작은 학교','7~8학년 전용']};
+const filtersByLevel={secondary:['전체','IB','AP','프랑스어 몰입','ESL','SHSM','예술·컴퓨터'],elementary:['전체','프랑스어 몰입','초등학교','7~8학년 전용']};
 function fmtMin(m){if(m==null)return'확인 필요';if(m<60)return m+'분';return Math.floor(m/60)+'시간 '+(m%60?m%60+'분':'');}
 function travelLine(s){const t=s.travel;return `SLC까지 차량 ${fmtMin(t.driving.minutes)} · 도보 ${fmtMin(t.walking.minutes)} · 대중교통 ${fmtMin(t.transit.minutes)}`;}
 function renderFilters(){
@@ -220,53 +219,21 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
   t.classList.add('active');level=t.dataset.level;filter='전체';renderFilters();renderGrid();
 });
-const map=L.map('map').setView([44.24,-76.52],12);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:19}).addTo(map);
 const slc=DATA.slc;
-function pinIcon(img,bg,size){return L.divIcon({className:'',html:`<div style="width:${size}px;height:${size}px;background:${bg};border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><img src="${img}" style="transform:rotate(45deg);width:${size*0.62}px;height:${size*0.62}px;object-fit:contain"></div>`,iconSize:[size,size],iconAnchor:[size/2,size],popupAnchor:[0,-size]});}
-L.marker([slc.lat,slc.lon],{icon:pinIcon('images/icons/cap.png','#191F28',46),zIndexOffset:1000}).addTo(map).bindPopup('<b>St. Lawrence College</b><br>'+slc.address);
-const markers={};
-DATA.schools.forEach(s=>{
-  const m=L.marker([s.lat,s.lon],{icon:pinIcon(s.level==='secondary'?'images/icons/school.png':'images/icons/backpack.png',s.level==='secondary'?'#F04452':'#3182F6',38)}).addTo(map);
-  m.bindPopup('<b>'+s.name+'</b><br>'+travelLine(s));
-  m.on('click',()=>selectSchool(s,false));
-  markers[s.name]=m;
-});
-let routeLayer=null, routeBadge=null;
-async function drawRoute(s){
-  if(routeLayer){map.removeLayer(routeLayer);routeLayer=null;}
-  if(routeBadge){map.removeControl(routeBadge);routeBadge=null;}
-  const group=L.layerGroup();
-  // 대중교통: 점선 직선
-  L.polyline([[s.lat,s.lon],[slc.lat,slc.lon]],{color:'#F04452',weight:3,dashArray:'2 8',opacity:.9}).addTo(group);
-  routeLayer=group.addTo(map);
-  try{
-    const url=`https://router.project-osrm.org/route/v1/driving/${s.lon},${s.lat};${slc.lon},${slc.lat}?overview=full&geometries=geojson`;
-    const r=await fetch(url); const j=await r.json();
-    if(j.routes&&j.routes[0]){
-      const coords=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
-      L.polyline(coords,{color:'#F04452',weight:9,opacity:.22,lineCap:'round'}).addTo(group);
-      L.polyline(coords,{color:'#F04452',weight:5,opacity:1,lineCap:'round'}).addTo(group);
-      map.fitBounds(L.latLngBounds(coords).pad(0.15));
-    }
-  }catch(e){ map.fitBounds(L.latLngBounds([[s.lat,s.lon],[slc.lat,slc.lon]]).pad(0.2)); }
-  const t=s.travel;
-  routeBadge=L.control({position:'bottomleft'});
-  routeBadge.onAdd=()=>{const d=L.DomUtil.create('div');
-    d.style.cssText='background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 8px 24px rgba(0,0,0,.14);font-family:Pretendard,sans-serif;line-height:1.6';
-    const ic=(src)=>`<img src="${src}" style="width:26px;height:26px;vertical-align:-7px;margin-right:6px">`;
-    d.innerHTML=`<div style="font-weight:800;font-size:16px">${s.name}</div>
-    <div style="font-size:13px;color:#6B7684;margin-bottom:8px">${s.grades||''} · St. Lawrence College까지</div>
-    <div style="font-size:15px;color:#333D4B">${ic('images/icons/car.png')}차량 <b style="color:#F04452">${fmtMin(t.driving.minutes)}</b> · ${t.driving.km}km</div>
-    <div style="font-size:15px;color:#333D4B">${ic('images/icons/walk.png')}도보 <b>${fmtMin(t.walking.minutes)}</b> · ${t.walking.km}km</div>
-    <div style="font-size:15px;color:#333D4B">${ic('images/icons/bus.png')}대중교통 <b>${fmtMin(t.transit.minutes)}</b> · ${t.transit.km}km</div>`;
-    return d;};
-  routeBadge.addTo(map);
+let travelMode='d';
+function googleRoute(s){
+  const url=`https://maps.google.com/maps?saddr=${s.lat},${s.lon}&daddr=${slc.lat},${slc.lon}&dirflg=${travelMode}&output=embed`;
+  document.getElementById('gmap').src=url;
 }
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');travelMode=b.dataset.mode;
+  const cur=DATA.schools.find(x=>x.name===selected);
+  if(cur)googleRoute(cur);
+});
 function selectSchool(s,scroll){
   selected=s.name;renderGrid();
-  drawRoute(s);
-  markers[s.name].openPopup();
+  googleRoute(s);
   const t=s.travel;
   document.getElementById('detail').innerHTML=`<h3>${s.name}</h3>
     <div>${s.address||''}</div><div class="meta">${s.grades||''} · ${s.feature||''}</div>
@@ -276,7 +243,7 @@ function selectSchool(s,scroll){
       <div><img src="images/icons/bus.png" style="width:44px;height:44px"><br>대중교통<br><b>${fmtMin(t.transit.minutes)}</b><br>${t.transit.km}km</div>
     </div>
     <p style="margin-top:14px"><a href="${s.blog}" target="_blank" rel="noopener">블로그 안내 글 보기</a></p>`;
-  if(scroll)document.getElementById('map').scrollIntoView({behavior:'smooth'});
+  if(scroll)document.getElementById('gmap').scrollIntoView({behavior:'smooth'});
 }
 const modal=document.getElementById('gradeModal');
 document.getElementById('openGrade').onclick=()=>modal.classList.add('open');
