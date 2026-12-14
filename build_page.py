@@ -221,11 +221,11 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
 const map=L.map('map').setView([44.24,-76.52],12);
 L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',maxZoom:19}).addTo(map);
 const slc=DATA.slc;
-function pinIcon(emoji,bg,size){return L.divIcon({className:'',html:`<div style="width:${size}px;height:${size}px;background:${bg};border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><span style="transform:rotate(45deg);font-size:${size*0.45}px">${emoji}</span></div>`,iconSize:[size,size],iconAnchor:[size/2,size],popupAnchor:[0,-size]});}
-L.marker([slc.lat,slc.lon],{icon:pinIcon('🎓','#191F28',44),zIndexOffset:1000}).addTo(map).bindPopup('<b>St. Lawrence College</b><br>'+slc.address);
+function pinIcon(img,bg,size){return L.divIcon({className:'',html:`<div style="width:${size}px;height:${size}px;background:${bg};border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><img src="${img}" style="transform:rotate(45deg);width:${size*0.62}px;height:${size*0.62}px;object-fit:contain"></div>`,iconSize:[size,size],iconAnchor:[size/2,size],popupAnchor:[0,-size]});}
+L.marker([slc.lat,slc.lon],{icon:pinIcon('images/icons/cap.png','#191F28',46),zIndexOffset:1000}).addTo(map).bindPopup('<b>St. Lawrence College</b><br>'+slc.address);
 const markers={};
 DATA.schools.forEach(s=>{
-  const m=L.marker([s.lat,s.lon],{icon:pinIcon(s.level==='secondary'?'🏫':'🎒',s.level==='secondary'?'#F04452':'#3182F6',34)}).addTo(map);
+  const m=L.marker([s.lat,s.lon],{icon:pinIcon(s.level==='secondary'?'images/icons/school.png':'images/icons/backpack.png',s.level==='secondary'?'#F04452':'#3182F6',38)}).addTo(map);
   m.bindPopup('<b>'+s.name+'</b><br>'+travelLine(s));
   m.on('click',()=>selectSchool(s,false));
   markers[s.name]=m;
@@ -236,15 +236,15 @@ async function drawRoute(s){
   if(routeBadge){map.removeControl(routeBadge);routeBadge=null;}
   const group=L.layerGroup();
   // 대중교통: 점선 직선
-  L.polyline([[s.lat,s.lon],[slc.lat,slc.lon]],{color:'#8B95A1',weight:3,dashArray:'2 8',opacity:.9}).addTo(group);
+  L.polyline([[s.lat,s.lon],[slc.lat,slc.lon]],{color:'#F04452',weight:3,dashArray:'2 8',opacity:.9}).addTo(group);
   routeLayer=group.addTo(map);
   try{
     const url=`https://router.project-osrm.org/route/v1/driving/${s.lon},${s.lat};${slc.lon},${slc.lat}?overview=full&geometries=geojson`;
     const r=await fetch(url); const j=await r.json();
     if(j.routes&&j.routes[0]){
       const coords=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
-      L.polyline(coords,{color:'#3182F6',weight:7,opacity:.25,lineCap:'round'}).addTo(group);
-      L.polyline(coords,{color:'#3182F6',weight:4,opacity:1,lineCap:'round'}).addTo(group);
+      L.polyline(coords,{color:'#F04452',weight:9,opacity:.22,lineCap:'round'}).addTo(group);
+      L.polyline(coords,{color:'#F04452',weight:5,opacity:1,lineCap:'round'}).addTo(group);
       map.fitBounds(L.latLngBounds(coords).pad(0.15));
     }
   }catch(e){ map.fitBounds(L.latLngBounds([[s.lat,s.lon],[slc.lat,slc.lon]]).pad(0.2)); }
@@ -252,10 +252,12 @@ async function drawRoute(s){
   routeBadge=L.control({position:'bottomleft'});
   routeBadge.onAdd=()=>{const d=L.DomUtil.create('div');
     d.style.cssText='background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 8px 24px rgba(0,0,0,.14);font-family:Pretendard,sans-serif;line-height:1.6';
-    d.innerHTML=`<div style="font-weight:800;font-size:15px">🎓 St. Lawrence College까지</div>
-    <div style="font-size:14px;color:#333D4B">🚗 차량 <b style="color:#3182F6">${fmtMin(t.driving.minutes)}</b> · ${t.driving.km}km</div>
-    <div style="font-size:14px;color:#333D4B">🚶 도보 <b>${fmtMin(t.walking.minutes)}</b> · ${t.walking.km}km</div>
-    <div style="font-size:14px;color:#333D4B">🚌 대중교통 <b>${fmtMin(t.transit.minutes)}</b> · ${t.transit.km}km</div>`;
+    const ic=(src)=>`<img src="${src}" style="width:26px;height:26px;vertical-align:-7px;margin-right:6px">`;
+    d.innerHTML=`<div style="font-weight:800;font-size:16px">${s.name}</div>
+    <div style="font-size:13px;color:#6B7684;margin-bottom:8px">${s.grades||''} · St. Lawrence College까지</div>
+    <div style="font-size:15px;color:#333D4B">${ic('images/icons/car.png')}차량 <b style="color:#F04452">${fmtMin(t.driving.minutes)}</b> · ${t.driving.km}km</div>
+    <div style="font-size:15px;color:#333D4B">${ic('images/icons/walk.png')}도보 <b>${fmtMin(t.walking.minutes)}</b> · ${t.walking.km}km</div>
+    <div style="font-size:15px;color:#333D4B">${ic('images/icons/bus.png')}대중교통 <b>${fmtMin(t.transit.minutes)}</b> · ${t.transit.km}km</div>`;
     return d;};
   routeBadge.addTo(map);
 }
@@ -267,9 +269,9 @@ function selectSchool(s,scroll){
   document.getElementById('detail').innerHTML=`<h3>${s.name}</h3>
     <div>${s.address||''}</div><div class="meta">${s.grades||''} · ${s.feature||''}</div>
     <div class="travelgrid">
-      <div>🚗 차량<br><b>${fmtMin(t.driving.minutes)}</b><br>${t.driving.km}km</div>
-      <div>🚶 도보<br><b>${fmtMin(t.walking.minutes)}</b><br>${t.walking.km}km</div>
-      <div>🚌 대중교통<br><b>${fmtMin(t.transit.minutes)}</b><br>${t.transit.km}km</div>
+      <div><img src="images/icons/car.png" style="width:44px;height:44px"><br>차량<br><b>${fmtMin(t.driving.minutes)}</b><br>${t.driving.km}km</div>
+      <div><img src="images/icons/walk.png" style="width:44px;height:44px"><br>도보<br><b>${fmtMin(t.walking.minutes)}</b><br>${t.walking.km}km</div>
+      <div><img src="images/icons/bus.png" style="width:44px;height:44px"><br>대중교통<br><b>${fmtMin(t.transit.minutes)}</b><br>${t.transit.km}km</div>
     </div>
     <p style="margin-top:14px"><a href="${s.blog}" target="_blank" rel="noopener">블로그 안내 글 보기</a></p>`;
   if(scroll)document.getElementById('map').scrollIntoView({behavior:'smooth'});
