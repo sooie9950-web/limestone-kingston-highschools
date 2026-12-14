@@ -1,0 +1,202 @@
+[
+  {
+    "slug": "calvin-park",
+    "name": "Calvin Park Public School",
+    "grades": "7~8학년 전용",
+    "frenchImmersion": false,
+    "size": "",
+    "feature": "LCVI와 같은 건물, Choices at 7 특화 프로그램(CORE·ATLAS·Challenge·LEAP)",
+    "image": "images/calvin-park.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514883905"
+  },
+  {
+    "slug": "winston-churchill",
+    "name": "Winston Churchill Public School",
+    "grades": "유치원(JK)~6학년",
+    "frenchImmersion": false,
+    "size": "",
+    "feature": "영어 과정, 예술·체육과 특수교육 프로그램",
+    "image": "images/winston-churchill.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514884585"
+  },
+  {
+    "slug": "rideau-heights",
+    "name": "Rideau Heights Public School",
+    "grades": "유치원(JK)~8학년",
+    "frenchImmersion": false,
+    "size": "",
+    "feature": "커뮤니티 센터·공공도서관 연계, Shannon Park 인접",
+    "image": "images/rideau-heights.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514885432"
+  },
+  {
+    "slug": "ecole-maple",
+    "name": "École Maple Elementary School",
+    "grades": "유치원(JK)~6학년",
+    "frenchImmersion": true,
+    "size": "",
+    "feature": "프랑스어 몰입 + 영어 과정 병행 듀얼 트랙",
+    "image": "images/ecole-maple.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514886175"
+  },
+  {
+    "slug": "bayridge-public",
+    "name": "Bayridge Public School",
+    "grades": "유치원(JK)~8학년",
+    "frenchImmersion": false,
+    "size": "250명 이상",
+    "feature": "영어 과정, 스포츠·리더십, Bayridge Secondary 연계",
+    "image": "images/bayridge-public.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514886852"
+  },
+  {
+    "slug": "henderson",
+    "name": "James R. Henderson Public School",
+    "grades": "유치원~8학년 (프랑스어 몰입 유치원~6학년)",
+    "frenchImmersion": true,
+    "size": "약 530명",
+    "feature": "영어·프랑스어 몰입 듀얼 트랙",
+    "image": "images/henderson.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514887586"
+  },
+  {
+    "slug": "truedell",
+    "name": "Truedell Public School",
+    "grades": "유치원(JK/SK)~8학년",
+    "frenchImmersion": false,
+    "size": "약 270명",
+    "feature": "영어 과정, Bayridge 학교군, 도보 통학 환경",
+    "image": "images/truedell.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514888345"
+  },
+  {
+    "slug": "simcoe",
+    "name": "John Graves Simcoe Public School",
+    "grades": "유치원(JK/SK)~8학년",
+    "frenchImmersion": false,
+    "size": "약 200명",
+    "feature": "소규모 학교, 다양한 방과후 클럽, MLL 지원",
+    "image": "images/simcoe.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514889038"
+  },
+  {
+    "slug": "sinclair",
+    "name": "R.G. Sinclair Public School",
+    "grades": "유치원(JK/SK)~8학년",
+    "frenchImmersion": false,
+    "size": "약 240명",
+    "feature": "영어 과정과 핵심 프랑스어(Core French)",
+    "image": "images/sinclair.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514890026"
+  },
+  {
+    "slug": "sydenham",
+    "name": "Sydenham Public School",
+    "grades": "유치원(JK·SK)~8학년",
+    "frenchImmersion": false,
+    "size": "약 135명",
+    "feature": "도심 소규모 학교, 1853년 역사, 소규모 학급",
+    "image": "images/sydenham.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514890637"
+  },
+  {
+    "slug": "welborne",
+    "name": "Welborne Avenue Public School",
+    "grades": "유치원(JK·SK)~8학년",
+    "frenchImmersion": false,
+    "size": "약 375명",
+    "feature": "영어 과정, Core French, 스포츠(Wildcats), Frontenac 진학",
+    "image": "images/welborne.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514891247"
+  },
+  {
+    "slug": "central",
+    "name": "Central Public School",
+    "grades": "유치원(JK·SK)~8학년",
+    "frenchImmersion": false,
+    "size": "약 220명",
+    "feature": "예술·체육, 환경 프로젝트(정원·퇴비)",
+    "image": "images/central.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514891845"
+  },
+  {
+    "slug": "collins-bay",
+    "name": "Collins Bay Public School",
+    "grades": "유치원(JK/SK)~8학년",
+    "frenchImmersion": false,
+    "size": "약 90명",
+    "feature": "초소규모 학교, 인성교육 중심, 교내 돌봄",
+    "image": "images/collins-bay.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514892369"
+  },
+  {
+    "slug": "polson-park",
+    "name": "Polson Park Public School",
+    "grades": "JK~6학년",
+    "frenchImmersion": true,
+    "size": "420명",
+    "feature": "영어·프랑스어 몰입 듀얼 트랙",
+    "image": "images/polson-park.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514892883"
+  },
+  {
+    "slug": "molly-brant",
+    "name": "Molly Brant Elementary School",
+    "grades": "JK~8학년",
+    "frenchImmersion": false,
+    "size": "431명",
+    "feature": "새 시설, 요리 예술실·기술실, 친환경 설계",
+    "image": "images/molly-brant.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514893378"
+  },
+  {
+    "slug": "lancaster",
+    "name": "Lancaster Drive Public School",
+    "grades": "JK~8학년",
+    "frenchImmersion": false,
+    "size": "393명",
+    "feature": "영어 정규 과정, 유치원~8학년 한 학교",
+    "image": "images/lancaster.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514893910"
+  },
+  {
+    "slug": "centennial",
+    "name": "Centennial Public School",
+    "grades": "JK~6학년",
+    "frenchImmersion": false,
+    "size": "323명",
+    "feature": "다문화 환경, 학부모 참여·소통 강조",
+    "image": "images/centennial.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514894443"
+  },
+  {
+    "slug": "cataraqui-woods",
+    "name": "Cataraqui Woods Elementary School",
+    "grades": "JK~8학년",
+    "frenchImmersion": false,
+    "size": "423명",
+    "feature": "인성·공동체 중심(We ROCK), 영어 정규 과정",
+    "image": "images/cataraqui-woods.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514894931"
+  },
+  {
+    "slug": "ecole-rideau",
+    "name": "École Rideau Public School",
+    "grades": "유치원(JK·SK)~6학년",
+    "frenchImmersion": true,
+    "size": "약 450명",
+    "feature": "전 학년 조기 프랑스어 몰입, 영어 과정 없음",
+    "image": "images/ecole-rideau.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514895476"
+  },
+  {
+    "slug": "lord-strathcona",
+    "name": "Lord Strathcona Public School",
+    "grades": "유치원(JK·SK)~6학년",
+    "frenchImmersion": false,
+    "size": "200명 이상",
+    "feature": "포용·다양성 중심 소규모 학교, Calvin Park 진학",
+    "image": "images/lord-strathcona.jpg",
+    "blog": "https://blog.naver.com/sooie420/224514896049"
+  }
+]

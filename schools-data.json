@@ -1,0 +1,560 @@
+{
+  "slc": {
+    "name": "St. Lawrence College Kingston Campus",
+    "address": "100 Portsmouth Ave, Kingston, ON, Canada",
+    "lat": 44.22352,
+    "lon": -76.52676
+  },
+  "note": "travel은 SLC Kingston 캠퍼스 ↔ 각 학교 구간 기준(map.navigation, 2026-12-14 조회). 대중교통 시간은 조회 시점 시간표 기준이라 시간대에 따라 달라질 수 있음.",
+  "schools": [
+    {
+      "name": "Kingston Secondary School",
+      "level": "secondary",
+      "address": "145 Kirkpatrick St, Kingston, ON K7K 2P4, Canada",
+      "lat": 44.25359,
+      "lon": -76.50204,
+      "travel": {
+        "driving": {
+          "minutes": 9,
+          "km": 5.4
+        },
+        "walking": {
+          "minutes": 76,
+          "km": 5.3
+        },
+        "transit": {
+          "minutes": 26,
+          "km": 8.1
+        }
+      }
+    },
+    {
+      "name": "La Salle Secondary School",
+      "level": "secondary",
+      "address": "Colborne St, Kingston, ON K7K 1C8, Canada",
+      "lat": 44.23476,
+      "lon": -76.4914,
+      "travel": {
+        "driving": {
+          "minutes": 7,
+          "km": 4.1
+        },
+        "walking": {
+          "minutes": 57,
+          "km": 4.0
+        },
+        "transit": {
+          "minutes": 22,
+          "km": 5.9
+        }
+      },
+      "note": "주소 지오코딩 결과에 번지 없음"
+    },
+    {
+      "name": "Frontenac Secondary School",
+      "level": "secondary",
+      "address": "1789 Bath Rd, Kingston, ON K7M 4Y3, Canada",
+      "lat": 44.23719,
+      "lon": -76.57684,
+      "travel": {
+        "driving": {
+          "minutes": 8,
+          "km": 6.6
+        },
+        "walking": {
+          "minutes": 80,
+          "km": 5.6
+        },
+        "transit": {
+          "minutes": 19,
+          "km": 6.9
+        }
+      }
+    },
+    {
+      "name": "Bayridge Secondary School",
+      "level": "secondary",
+      "address": "1059 Taylor-Kidd Blvd, Kingston, ON K7M 6J9, Canada",
+      "lat": 44.25055,
+      "lon": -76.5965,
+      "travel": {
+        "driving": {
+          "minutes": 12,
+          "km": 9.9
+        },
+        "walking": {
+          "minutes": 120,
+          "km": 8.4
+        },
+        "transit": {
+          "minutes": 32,
+          "km": 10.8
+        }
+      }
+    },
+    {
+      "name": "LCVI (Loyalist Collegiate & Vocational Institute)",
+      "level": "secondary",
+      "address": "153 Van Order Dr, Kingston, ON K7M 1B9, Canada",
+      "lat": 44.23846,
+      "lon": -76.52051,
+      "travel": {
+        "driving": {
+          "minutes": 4,
+          "km": 2.3
+        },
+        "walking": {
+          "minutes": 30,
+          "km": 2.1
+        },
+        "transit": {
+          "minutes": 10,
+          "km": 3.4
+        }
+      }
+    },
+    {
+      "name": "KCVI",
+      "level": "secondary",
+      "address": "235 Frontenac St, Kingston, ON, Canada (옛 위치)",
+      "lat": 44.22916,
+      "lon": -76.49803,
+      "travel": {
+        "driving": {
+          "minutes": 5,
+          "km": 3.3
+        },
+        "walking": {
+          "minutes": 40,
+          "km": 2.8
+        },
+        "transit": {
+          "minutes": 11,
+          "km": 3.2
+        }
+      },
+      "note": "2020년 폐교, KSS로 통합. 좌표는 옛 KCVI 위치(235 Frontenac St)"
+    },
+    {
+      "name": "Calvin Park Public School",
+      "level": "elementary",
+      "address": "153 Van Order Dr, Kingston, ON K7M 1B9, Canada",
+      "lat": 44.23846,
+      "lon": -76.52051,
+      "travel": {
+        "driving": {
+          "minutes": 4,
+          "km": 2.3
+        },
+        "walking": {
+          "minutes": 30,
+          "km": 2.1
+        },
+        "transit": {
+          "minutes": 10,
+          "km": 3.4
+        }
+      },
+      "note": "LCVI와 같은 건물"
+    },
+    {
+      "name": "Winston Churchill Public School",
+      "level": "elementary",
+      "address": "530 Earl St, Kingston, ON K7L 2K3, Canada",
+      "lat": 44.22928,
+      "lon": -76.50396,
+      "travel": {
+        "driving": {
+          "minutes": 5,
+          "km": 2.8
+        },
+        "walking": {
+          "minutes": 36,
+          "km": 2.5
+        },
+        "transit": {
+          "minutes": 13,
+          "km": 2.9
+        }
+      }
+    },
+    {
+      "name": "Rideau Heights Public School",
+      "level": "elementary",
+      "address": "77 MacCauley St, Kingston, ON K7K 2V8, Canada",
+      "lat": 44.26523,
+      "lon": -76.48171,
+      "travel": {
+        "driving": {
+          "minutes": 12,
+          "km": 9.2
+        },
+        "walking": {
+          "minutes": 110,
+          "km": 7.7
+        },
+        "transit": {
+          "minutes": 48,
+          "km": 12.9
+        }
+      }
+    },
+    {
+      "name": "École Maple Elementary School",
+      "level": "elementary",
+      "address": "529 St. Martha Street, Kingston, ON K7K 7C2, Canada",
+      "lat": 44.26663,
+      "lon": -76.4457,
+      "travel": {
+        "driving": {
+          "minutes": 15,
+          "km": 11.7
+        },
+        "walking": {
+          "minutes": 148,
+          "km": 10.4
+        },
+        "transit": {
+          "minutes": 28,
+          "km": 11.6
+        }
+      }
+    },
+    {
+      "name": "Bayridge Public School",
+      "level": "elementary",
+      "address": "1066 Hudson Dr, Kingston, ON K7M 5K8, Canada",
+      "lat": 44.24873,
+      "lon": -76.59372,
+      "travel": {
+        "driving": {
+          "minutes": 11,
+          "km": 9.3
+        },
+        "walking": {
+          "minutes": 115,
+          "km": 8.1
+        },
+        "transit": {
+          "minutes": 35,
+          "km": 12.8
+        }
+      }
+    },
+    {
+      "name": "James R. Henderson Public School",
+      "level": "elementary",
+      "address": "361 Roosevelt Dr, Kingston, ON K7M 4A8, Canada",
+      "lat": 44.22923,
+      "lon": -76.57528,
+      "travel": {
+        "driving": {
+          "minutes": 7,
+          "km": 5.6
+        },
+        "walking": {
+          "minutes": 92,
+          "km": 6.4
+        },
+        "transit": {
+          "minutes": 15,
+          "km": 5.6
+        }
+      }
+    },
+    {
+      "name": "Truedell Public School",
+      "level": "elementary",
+      "address": "641 Truedell Rd, Kingston, ON K7M 6W6, Canada",
+      "lat": 44.24412,
+      "lon": -76.58011,
+      "travel": {
+        "driving": {
+          "minutes": 10,
+          "km": 6.8
+        },
+        "walking": {
+          "minutes": 94,
+          "km": 6.6
+        },
+        "transit": {
+          "minutes": 30,
+          "km": 9.9
+        }
+      }
+    },
+    {
+      "name": "John Graves Simcoe Public School",
+      "level": "elementary",
+      "address": "90 Wiley St, Kingston, ON K7K 5B4, Canada",
+      "lat": 44.25988,
+      "lon": -76.48959,
+      "travel": {
+        "driving": {
+          "minutes": 11,
+          "km": 8.0
+        },
+        "walking": {
+          "minutes": 107,
+          "km": 7.5
+        },
+        "transit": {
+          "minutes": 45,
+          "km": 10.8
+        }
+      }
+    },
+    {
+      "name": "R.G. Sinclair Public School",
+      "level": "elementary",
+      "address": "19 Crerar Blvd, Kingston, ON K7M 3P7, Canada",
+      "lat": 44.21647,
+      "lon": -76.56942,
+      "travel": {
+        "driving": {
+          "minutes": 6,
+          "km": 4.2
+        },
+        "walking": {
+          "minutes": 108,
+          "km": 7.6
+        },
+        "transit": {
+          "minutes": 12,
+          "km": 4.4
+        }
+      }
+    },
+    {
+      "name": "Sydenham Public School",
+      "level": "elementary",
+      "address": "5 Clergy St E, Kingston, ON K7L 3H7, Canada",
+      "lat": 44.22926,
+      "lon": -76.48971,
+      "travel": {
+        "driving": {
+          "minutes": 6,
+          "km": 3.9
+        },
+        "walking": {
+          "minutes": 49,
+          "km": 3.4
+        },
+        "transit": {
+          "minutes": 17,
+          "km": 4.5
+        }
+      }
+    },
+    {
+      "name": "Welborne Avenue Public School",
+      "level": "elementary",
+      "address": "190 Welborne Ave, Kingston, ON K7M 4G3, Canada",
+      "lat": 44.22234,
+      "lon": -76.57962,
+      "travel": {
+        "driving": {
+          "minutes": 7,
+          "km": 5.4
+        },
+        "walking": {
+          "minutes": 107,
+          "km": 7.5
+        },
+        "transit": {
+          "minutes": 26,
+          "km": 5.3
+        }
+      }
+    },
+    {
+      "name": "Central Public School",
+      "level": "elementary",
+      "address": "237 Sydenham St, Kingston, ON K7K 3M3, Canada",
+      "lat": 44.23414,
+      "lon": -76.4865,
+      "travel": {
+        "driving": {
+          "minutes": 8,
+          "km": 4.3
+        },
+        "walking": {
+          "minutes": 61,
+          "km": 4.3
+        },
+        "transit": {
+          "minutes": 22,
+          "km": 5.3
+        }
+      }
+    },
+    {
+      "name": "Collins Bay Public School",
+      "level": "elementary",
+      "address": "4075 Bath Rd, Kingston, ON K7M 4Y6, Canada",
+      "lat": 44.24088,
+      "lon": -76.6119,
+      "travel": {
+        "driving": {
+          "minutes": 11,
+          "km": 9.5
+        },
+        "walking": {
+          "minutes": 124,
+          "km": 8.6
+        },
+        "transit": {
+          "minutes": 52,
+          "km": 15.2
+        }
+      }
+    },
+    {
+      "name": "Polson Park Public School",
+      "level": "elementary",
+      "address": "165 Robert Wallace Dr, Kingston, ON K7M 1Y3, Canada",
+      "lat": 44.23505,
+      "lon": -76.53042,
+      "travel": {
+        "driving": {
+          "minutes": 3,
+          "km": 1.6
+        },
+        "walking": {
+          "minutes": 23,
+          "km": 1.6
+        },
+        "transit": {
+          "minutes": 5,
+          "km": 1.6
+        }
+      }
+    },
+    {
+      "name": "Molly Brant Elementary School",
+      "level": "elementary",
+      "address": "30 Lyons St, Kingston, ON K7K 0J5, Canada",
+      "lat": 44.2548,
+      "lon": -76.49992,
+      "travel": {
+        "driving": {
+          "minutes": 10,
+          "km": 7.2
+        },
+        "walking": {
+          "minutes": 80,
+          "km": 5.6
+        },
+        "transit": {
+          "minutes": 31,
+          "km": 8.7
+        }
+      }
+    },
+    {
+      "name": "Lancaster Drive Public School",
+      "level": "elementary",
+      "address": "1020 Lancaster Dr, Kingston, ON K7P 2R7, Canada",
+      "lat": 44.25605,
+      "lon": -76.5965,
+      "travel": {
+        "driving": {
+          "minutes": 13,
+          "km": 10.5
+        },
+        "walking": {
+          "minutes": 124,
+          "km": 8.7
+        },
+        "transit": {
+          "minutes": 37,
+          "km": 11.6
+        }
+      }
+    },
+    {
+      "name": "Centennial Public School",
+      "level": "elementary",
+      "address": "120 Norman Rogers Dr, Kingston, ON K7M 2R2, Canada",
+      "lat": 44.2317,
+      "lon": -76.51983,
+      "travel": {
+        "driving": {
+          "minutes": 3,
+          "km": 1.6
+        },
+        "walking": {
+          "minutes": 22,
+          "km": 1.5
+        },
+        "transit": {
+          "minutes": 9,
+          "km": 2.0
+        }
+      }
+    },
+    {
+      "name": "Cataraqui Woods Elementary School",
+      "level": "elementary",
+      "address": "1255 Birchwood Dr, Kingston, ON K7P 2G6, Canada",
+      "lat": 44.2676,
+      "lon": -76.57967,
+      "travel": {
+        "driving": {
+          "minutes": 12,
+          "km": 8.4
+        },
+        "walking": {
+          "minutes": 118,
+          "km": 8.2
+        },
+        "transit": {
+          "minutes": 36,
+          "km": 16.2
+        }
+      }
+    },
+    {
+      "name": "École Rideau Public School",
+      "level": "elementary",
+      "address": "9 Dundas St, Kingston, ON K7L 1N2, Canada",
+      "lat": 44.2351,
+      "lon": -76.50477,
+      "travel": {
+        "driving": {
+          "minutes": 6,
+          "km": 3.1
+        },
+        "walking": {
+          "minutes": 40,
+          "km": 2.8
+        },
+        "transit": {
+          "minutes": 24,
+          "km": 3.5
+        }
+      }
+    },
+    {
+      "name": "Lord Strathcona Public School",
+      "level": "elementary",
+      "address": "251 McMahon Ave, Kingston, ON K7M 3H4, Canada",
+      "lat": 44.25027,
+      "lon": -76.52263,
+      "travel": {
+        "driving": {
+          "minutes": 7,
+          "km": 4.5
+        },
+        "walking": {
+          "minutes": 50,
+          "km": 3.5
+        },
+        "transit": {
+          "minutes": 19,
+          "km": 6.6
+        }
+      }
+    }
+  ]
+}
