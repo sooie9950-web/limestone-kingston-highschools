@@ -221,7 +221,7 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   t.classList.add('active');level=t.dataset.level;filter='전체';renderFilters();renderGrid();
 });
 const map=L.map('map').setView([44.24,-76.52],12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:19}).addTo(map);
 const slc=DATA.slc;
 function pinIcon(img,bg,size){return L.divIcon({className:'',html:`<div style="width:${size}px;height:${size}px;background:${bg};border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><img src="${img}" style="transform:rotate(45deg);width:${size*0.62}px;height:${size*0.62}px;object-fit:contain"></div>`,iconSize:[size,size],iconAnchor:[size/2,size],popupAnchor:[0,-size]});}
 L.marker([slc.lat,slc.lon],{icon:pinIcon('images/icons/cap.png','#191F28',46),zIndexOffset:1000}).addTo(map).bindPopup('<b>St. Lawrence College</b><br>'+slc.address);
