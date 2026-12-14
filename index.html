@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="캐나다 킹스턴 라임스톤 교육청 고등학교 6곳의 핵심 프로그램 비교와 학교별 상세 안내 링크" />
+<link rel="icon" href="data:," />
+<title>킹스턴 라임스톤 고등학교 총정리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#f2f6fb; --surface:#ffffff; --surface2:#eaf1f8; --ink:#14283f; --muted:#5a6d82;
+    --navy:#12365e; --navy2:#0d2a4a; --blue:#1b6ac9; --sky:#dbeafe; --teal:#0e7c86;
+    --amber:#b45309; --amber-bg:#fef3c7; --line:#d7e2ee; --kakao:#fee500; --kakao-ink:#191919;
+    --shadow:0 10px 30px rgba(18,54,94,.10); --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b1622; --surface:#122334; --surface2:#182d42; --ink:#eef5fc; --muted:#a9bccd;
+      --navy:#0d2a4a; --navy2:#081c33; --blue:#6db3f2; --sky:#1c3a57; --teal:#4cc3cf;
+      --amber:#fbbf24; --amber-bg:#3a2d10; --line:#27425c; --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* Hero */
+  .hero{background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 70%);color:#fff;overflow:hidden;position:relative}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;
+    border:56px solid rgba(255,255,255,.06)}
+  .hero::before{content:"";position:absolute;right:90px;bottom:-150px;width:240px;height:240px;border-radius:50%;
+    background:rgba(27,106,201,.35)}
+  .hero-in{position:relative;z-index:1;padding-top:44px;padding-bottom:38px}
+  body{word-break:keep-all;overflow-wrap:break-word}
+  .hero .place{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600}
+  .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.22;margin:16px 0 12px;letter-spacing:-.02em;font-weight:800}
+  .hero p.lead{margin:0;max-width:640px;color:#cfdfef;font-size:clamp(15px,2.6vw,17px)}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;min-width:118px}
+  .stat b{display:block;font-size:20px;line-height:1.25}
+  .stat span{font-size:12.5px;color:#b9cee4}
+
+  .notice{margin:22px auto 0;background:var(--amber-bg);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);
+    border-radius:var(--radius);padding:16px 18px;display:flex;gap:12px}
+  .notice .ic{flex:none;width:26px;height:26px;border-radius:50%;background:var(--amber);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:15px;margin-top:2px}
+  .notice p{margin:0;font-size:14.5px}
+  .notice b{color:var(--amber)}
+
+  section{padding:38px 0 6px}
+  h2{font-size:clamp(21px,4vw,27px);margin:0 0 6px;letter-spacing:-.02em;font-weight:800}
+  .sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+
+  /* Filter */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .chip{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:9px 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;min-height:42px}
+  .chip:hover{border-color:var(--blue)}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .count{color:var(--muted);font-size:13.5px;margin:6px 0 16px}
+  .count b{color:var(--blue)}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+  .card[hidden]{display:none}
+  .card-top{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px}
+  .mono{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+    color:#fff;font-weight:800;font-size:15px;letter-spacing:.02em}
+  .m1{background:#1b6ac9}.m2{background:#0e7c86}.m3{background:#5b5bd6}.m4{background:#c2410c}.m5{background:#9333a8}.m6{background:#64748b}
+  .card h3{margin:2px 0 1px;font-size:17.5px;line-height:1.35;letter-spacing:-.01em}
+  .card .en{color:var(--muted);font-size:12.5px;line-height:1.4}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+  .tag{background:var(--sky);color:var(--navy);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
+  @media (prefers-color-scheme: dark){.tag{color:#bcd9f7}}
+  .tag.gray{background:var(--surface2);color:var(--muted)}
+  .card p.desc{margin:0 0 14px;font-size:14.5px;color:var(--muted);flex:1}
+  .card p.desc b{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;
+    border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px}
+  .btn:hover{background:var(--blue)}
+  .btn.ghost{background:var(--surface2);color:var(--ink)}
+  .badge-closed{margin-left:auto;flex:none;background:var(--surface2);color:var(--muted);
+    font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px}
+
+  /* Comparison */
+  .table-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:13px 16px;vertical-align:top;border-top:1px solid var(--line)}
+  thead th{background:var(--navy);color:#fff;border-top:none;font-size:13.5px}
+  tbody th{font-weight:700;white-space:nowrap}
+  td a{color:var(--blue);font-weight:700;text-decoration:none;white-space:nowrap}
+  td a:hover{text-decoration:underline}
+  @media(max-width:680px){
+    thead{display:none}
+    table,tbody,tr,td,th{display:block;width:100%}
+    tr{border-top:1px solid var(--line);padding:12px 16px}
+    tr:first-child{border-top:none}
+    th,td{border-top:none;padding:2px 0;white-space:normal}
+    td::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:7px}
+    td.linkcell::before{display:none}
+    td.linkcell{margin-top:9px}
+  }
+
+  /* Checklist */
+  .check{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 22px;box-shadow:var(--shadow)}
+  .check ul{list-style:none;margin:0;padding:0}
+  .check li{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+  .check li:first-child{border-top:none}
+  .check .box{flex:none;width:22px;height:22px;border:2px solid var(--blue);border-radius:6px;margin-top:2px;position:relative}
+  .check .box::after{content:"";position:absolute;inset:3px;border-radius:3px;background:var(--sky)}
+  .check small{display:block;color:var(--muted);font-size:13.5px}
+
+  /* CTA */
+  .cta{margin:40px auto 34px;background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;
+    border-radius:22px;padding:32px 26px;text-align:center}
+  .cta h2{color:#fff}
+  .cta p{color:#cfdfef;margin:0 auto 20px;max-width:520px;font-size:15px}
+  .kakao{display:inline-flex;align-items:center;gap:9px;background:var(--kakao);color:var(--kakao-ink);
+    font-weight:800;font-size:16px;text-decoration:none;border-radius:14px;padding:14px 26px;min-height:52px}
+  .kakao svg{flex:none}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:0 20px 26px;line-height:1.7}
+  footer a{color:var(--blue)}
+
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);
+    backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sticky-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .sticky .txt{flex:1;font-size:13.5px;line-height:1.4}
+  .sticky .txt b{display:block;font-size:14.5px}
+  .sticky .kakao{padding:11px 18px;font-size:15px;min-height:46px}
+  @media(max-width:480px){.sticky .txt span{display:none}}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <span class="place">캐나다 온타리오주 킹스턴 · Limestone District School Board</span>
+    <h1>킹스턴 라임스톤<br>고등학교 총정리</h1>
+    <p class="lead">IB부터 AP, 프랑스어 몰입, ESL, 진로 특화 SHSM까지 — 학교마다 강한 프로그램이 다릅니다. 관심 있는 프로그램으로 골라보고, 학교별 상세 글에서 자세히 확인하세요.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>6곳</b><span>학교별 상세 안내</span></div>
+      <div class="stat"><b>IB · AP</b><span>대학 진학 프로그램</span></div>
+      <div class="stat"><b>ESL A~E</b><span>단계별 영어 지원</span></div>
+      <div class="stat"><b>SHSM</b><span>진로 특화 과정</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" role="note">
+    <span class="ic" aria-hidden="true">!</span>
+    <p><b>먼저 알아두세요.</b> 국제학생의 학교 배정은 <b>홈스테이 주소의 학군</b>을 기준으로 정해져서, 희망 학교가 보장되지는 않습니다. 학비와 홈스테이 비용의 확정 수치는 신청 시점에 다시 확인이 필요합니다.</p>
+  </div>
+
+  <section aria-labelledby="schools-h">
+    <h2 id="schools-h">프로그램으로 학교 찾기</h2>
+    <p class="sub">자녀에게 맞는 프로그램을 눌러보세요. 카드를 누르면 학교별 상세 블로그 글로 이동합니다.</p>
+    <div class="chips" role="group" aria-label="프로그램 필터">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-filter="ib" aria-pressed="false">IB</button>
+      <button class="chip" type="button" data-filter="ap" aria-pressed="false">AP</button>
+      <button class="chip" type="button" data-filter="french" aria-pressed="false">프랑스어 몰입</button>
+      <button class="chip" type="button" data-filter="esl" aria-pressed="false">ESL</button>
+      <button class="chip" type="button" data-filter="shsm" aria-pressed="false">SHSM</button>
+      <button class="chip" type="button" data-filter="arts" aria-pressed="false">예술·컴퓨터</button>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+
+    <div class="grid" id="grid">
+      <article class="card" data-tags="ib french shsm">
+        <div class="card-top"><span class="mono m1" aria-hidden="true">KSS</span>
+          <div><h3>킹스턴 세컨더리 스쿨</h3><div class="en">Kingston Secondary School · 7~12학년, 약 1,000명</div></div></div>
+        <div class="tags"><span class="tag">Pre-IB · IB Diploma</span><span class="tag">프랑스어 몰입</span><span class="tag">SHSM 5개 분야</span></div>
+        <p class="desc">라임스톤의 대표 IB 학교. <b>Pre-IB 신청 마감이 빠르고 대면 작문 평가</b>가 있어 준비를 서둘러야 합니다.</p>
+        <a class="btn" href="https://blog.naver.com/sooie420/224514876159" target="_blank" rel="noopener">블로그 글 보기 →</a>
+      </article>
+
+      <article class="card" data-tags="shsm">
+        <div class="card-top"><span class="mono m2" aria-hidden="true">LS</span>
+          <div><h3>라살 세컨더리 스쿨</h3><div class="en">La Salle Secondary School</div></div></div>
+        <div class="tags"><span class="tag">보건 SHSM</span><span class="tag">건설 SHSM</span><span class="tag">제조 SHSM</span><span class="tag gray">MSIP</span></div>
+        <p class="desc">보건·건설·제조 분야 <b>진로 특화 SHSM</b>이 강점인 학교로, MSIP 프로그램도 운영합니다.</p>
+        <a class="btn" href="https://blog.naver.com/sooie420/224514876923" target="_blank" rel="noopener">블로그 글 보기 →</a>
+      </article>
+
+      <article class="card" data-tags="ap french shsm">
+        <div class="card-top"><span class="mono m3" aria-hidden="true">FS</span>
+          <div><h3>프론트낙 세컨더리 스쿨</h3><div class="en">Frontenac Secondary School</div></div></div>
+        <div class="tags"><span class="tag">프랑스어 몰입</span><span class="tag">AP</span><span class="tag">비즈니스 SHSM</span></div>
+        <p class="desc"><b>프랑스어 몰입과 AP를 함께</b> 노릴 수 있고, 비즈니스 분야 SHSM도 갖춘 학교입니다.</p>
+        <a class="btn" href="https://blog.naver.com/sooie420/224514879850" target="_blank" rel="noopener">블로그 글 보기 →</a>
+      </article>
+
+      <article class="card" data-tags="esl arts">
+        <div class="card-top"><span class="mono m4" aria-hidden="true">BS</span>
+          <div><h3>베이리지 세컨더리 스쿨</h3><div class="en">Bayridge Secondary School</div></div></div>
+        <div class="tags"><span class="tag">ESL A~E 단계</span><span class="tag">컴퓨터 BCSP</span></div>
+        <p class="desc">영어 수준별 <b>ESL A~E 단계</b> 지원과, 교육청에서 유일한 <b>컴퓨터 프로그램(BCSP)</b>을 운영합니다.</p>
+        <a class="btn" href="https://blog.naver.com/sooie420/224514881592" target="_blank" rel="noopener">블로그 글 보기 →</a>
+      </article>
+
+      <article class="card" data-tags="ap arts">
+        <div class="card-top"><span class="mono m5" aria-hidden="true">LCVI</span>
+          <div><h3>LCVI</h3><div class="en">Loyalist Collegiate &amp; Vocational Institute</div></div></div>
+        <div class="tags"><span class="tag">AP</span><span class="tag">예술 프로그램</span></div>
+        <p class="desc"><b>AP와 예술 프로그램</b>을 함께 가져갈 수 있어, 학업과 예술 활동을 병행하려는 학생에게 맞습니다.</p>
+        <a class="btn" href="https://blog.naver.com/sooie420/224514882385" target="_blank" rel="noopener">블로그 글 보기 →</a>
+      </article>
+
+      <article class="card" data-tags="">
+        <div class="card-top"><span class="mono m6" aria-hidden="true">KCVI</span>
+          <div><h3>KCVI</h3><div class="en">Kingston Collegiate &amp; Vocational Institute</div></div>
+          <span class="badge-closed">2020년 폐교</span></div>
+        <div class="tags"><span class="tag gray">KSS로 통합</span><span class="tag gray">옛 정보 안내</span></div>
+        <p class="desc">2020년에 문을 닫고 <b>KSS로 통합</b>된 학교입니다. 인터넷에 남아 있는 옛 정보를 볼 때 참고하세요.</p>
+        <a class="btn ghost" href="https://blog.naver.com/sooie420/224514883197" target="_blank" rel="noopener">블로그 글 보기 →</a>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="compare-h">
+    <h2 id="compare-h">한눈에 비교하기</h2>
+    <p class="sub">학교별 핵심 프로그램과 어울리는 학생 유형을 정리했습니다.</p>
+    <div class="table-card">
+      <table>
+        <thead><tr><th scope="col">학교</th><th scope="col">핵심 프로그램</th><th scope="col">이런 학생에게</th><th scope="col">상세</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">KSS</th>
+            <td data-label="핵심 프로그램">Pre-IB · IB Diploma, 프랑스어 몰입, SHSM 5개 분야</td>
+            <td data-label="이런 학생에게">IB 목표 학생 (신청 마감·작문 평가 일정 확인 필수)</td>
+            <td class="linkcell"><a href="https://blog.naver.com/sooie420/224514876159" target="_blank" rel="noopener">글 보기 →</a></td></tr>
+          <tr><th scope="row">La Salle</th>
+            <td data-label="핵심 프로그램">보건·건설·제조 SHSM, MSIP</td>
+            <td data-label="이런 학생에게">보건·기술 분야 진로를 정한 학생</td>
+            <td class="linkcell"><a href="https://blog.naver.com/sooie420/224514876923" target="_blank" rel="noopener">글 보기 →</a></td></tr>
+          <tr><th scope="row">Frontenac</th>
+            <td data-label="핵심 프로그램">프랑스어 몰입, AP, 비즈니스 SHSM</td>
+            <td data-label="이런 학생에게">AP와 프랑스어, 비즈니스에 관심 있는 학생</td>
+            <td class="linkcell"><a href="https://blog.naver.com/sooie420/224514879850" target="_blank" rel="noopener">글 보기 →</a></td></tr>
+          <tr><th scope="row">Bayridge</th>
+            <td data-label="핵심 프로그램">ESL A~E 단계, 컴퓨터 BCSP (교육청 유일)</td>
+            <td data-label="이런 학생에게">영어 단계별 지원이 필요하거나 컴퓨터에 관심 있는 학생</td>
+            <td class="linkcell"><a href="https://blog.naver.com/sooie420/224514881592" target="_blank" rel="noopener">글 보기 →</a></td></tr>
+          <tr><th scope="row">LCVI</th>
+            <td data-label="핵심 프로그램">AP, 예술 프로그램</td>
+            <td data-label="이런 학생에게">AP 학업과 예술 활동을 병행하려는 학생</td>
+            <td class="linkcell"><a href="https://blog.naver.com/sooie420/224514882385" target="_blank" rel="noopener">글 보기 →</a></td></tr>
+          <tr><th scope="row">KCVI</th>
+            <td data-label="핵심 프로그램">2020년 폐교, KSS로 통합</td>
+            <td data-label="이런 학생에게">현재 입학 대상 아님 — 옛 정보 확인용</td>
+            <td class="linkcell"><a href="https://blog.naver.com/sooie420/224514883197" target="_blank" rel="noopener">글 보기 →</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="check-h">
+    <h2 id="check-h">학교 선택 체크리스트</h2>
+    <p class="sub">상담 전에 아래 항목을 먼저 정리해 두면 이야기가 훨씬 빨라집니다.</p>
+    <div class="check"><ul>
+      <li><span class="box" aria-hidden="true"></span><div><b>목표 프로그램이 정해졌나요?</b><small>IB(KSS)인지, AP(Frontenac·LCVI)인지에 따라 준비 방향이 달라집니다.</small></div></li>
+      <li><span class="box" aria-hidden="true"></span><div><b>현재 영어 수준은 어느 정도인가요?</b><small>단계별 ESL 지원이 필요하면 Bayridge의 A~E 단계를 확인하세요.</small></div></li>
+      <li><span class="box" aria-hidden="true"></span><div><b>프랑스어 몰입을 희망하나요?</b><small>KSS와 Frontenac에서 운영합니다.</small></div></li>
+      <li><span class="box" aria-hidden="true"></span><div><b>관심 진로 분야가 있나요?</b><small>보건·건설·제조(La Salle), 비즈니스(Frontenac) 등 SHSM 분야를 살펴보세요.</small></div></li>
+      <li><span class="box" aria-hidden="true"></span><div><b>배정 방식을 이해했나요?</b><small>학교는 홈스테이 주소 학군 기준으로 배정되며, 희망 학교가 보장되지는 않습니다.</small></div></li>
+      <li><span class="box" aria-hidden="true"></span><div><b>마감 일정을 확인했나요?</b><small>특히 KSS Pre-IB는 신청 마감이 빠르고 대면 작문 평가가 있습니다.</small></div></li>
+      <li><span class="box" aria-hidden="true"></span><div><b>비용은 신청 시점 기준으로 확인했나요?</b><small>학비·홈스테이 확정 수치는 신청할 때 다시 확인이 필요합니다.</small></div></li>
+    </ul></div>
+  </section>
+
+  <div class="cta">
+    <h2>우리 아이에게 맞는 학교, 함께 골라드릴게요</h2>
+    <p>학년, 영어 수준, 희망 프로그램만 알려주시면 배정 가능성과 준비 일정을 카카오톡으로 안내해 드립니다.</p>
+    <a class="kakao" href="https://open.kakao.com/me/SLCkorea" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#191919" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.9 1.9 5.4 4.7 6.8-.2.8-.8 2.9-.9 3.4 0 .1 0 .3.2.4.1.1.3 0 .4-.1.5-.4 2.4-1.6 2.8-1.9.9.2 1.8.3 2.8.3 5.5 0 10-3.6 10-8S17.5 3 12 3Z"/></svg>
+      카카오톡 상담하기</a>
+  </div>
+</main>
+
+<footer>
+  학교별 상세 내용은 각 블로그 글에서 확인하세요 · 프로그램 운영 여부와 비용은 신청 시점에 다시 확인이 필요합니다<br>
+  <a href="https://blog.naver.com/PostList.naver?blogId=sooie420&amp;from=postList&amp;categoryNo=29" target="_blank" rel="noopener">라임스톤 학교 글 전체 보기</a>
+</footer>
+
+<div class="sticky">
+  <div class="sticky-in">
+    <div class="txt"><b>킹스턴 유학, 궁금한 점이 있나요?</b><span>학교 배정부터 비용까지 카카오톡으로 상담하세요.</span></div>
+    <a class="kakao" href="https://open.kakao.com/me/SLCkorea" target="_blank" rel="noopener">카카오톡 상담</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var count=document.getElementById('count');
+  var labels={all:'전체',ib:'IB',ap:'AP',french:'프랑스어 몰입',esl:'ESL',shsm:'SHSM',arts:'예술·컴퓨터'};
+  function apply(f){
+    var n=0;
+    cards.forEach(function(c){
+      var show=f==='all'||(c.getAttribute('data-tags')||'').split(' ').indexOf(f)>-1;
+      c.hidden=!show; if(show)n++;
+    });
+    count.innerHTML='<b>'+labels[f]+'</b> 프로그램 학교 '+n+'곳을 보여주고 있어요.';
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false')});
+      ch.setAttribute('aria-pressed','true');
+      apply(ch.getAttribute('data-filter'));
+    });
+  });
+  apply('all');
+})();
+</script>
+</body>
+</html>
