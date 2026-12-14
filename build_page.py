@@ -130,8 +130,8 @@ footer{color:#6B7684;font-size:14px;margin-top:40px;line-height:1.8}
 <div class="banner"><b>먼저 알아두세요.</b> 국제학생 학교 배정은 홈스테이 주소가 속한 학군을 기준으로 이뤄져서, 희망 학교를 요청할 수는 있어도 보장은 되지 않습니다. 학비와 홈스테이 확정 수치는 신청 시점에 확인이 필요합니다.</div>
 
 <div class="tabs">
-<button class="tab active" data-level="secondary">고등학교 5곳</button>
-<button class="tab" data-level="elementary">초등학교 20곳</button>
+<button class="tab active" data-level="elementary">초등학교 20곳</button>
+<button class="tab" data-level="secondary">고등학교 5곳</button>
 </div>
 <div class="filters" id="filters"></div>
 <div class="grid" id="grid"></div>
@@ -183,7 +183,7 @@ footer{color:#6B7684;font-size:14px;margin-top:40px;line-height:1.8}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DATA = __PAYLOAD__;
-let level='secondary', filter='전체', selected=null;
+let level='elementary', filter='전체', selected=null;
 const filtersByLevel={secondary:['전체','IB','AP','프랑스어 몰입','ESL','SHSM','예술·컴퓨터'],elementary:['전체','프랑스어 몰입','작은 학교','7~8학년 전용']};
 function fmtMin(m){if(m==null)return'확인 필요';if(m<60)return m+'분';return Math.floor(m/60)+'시간 '+(m%60?m%60+'분':'');}
 function travelLine(s){const t=s.travel;return `SLC까지 차량 ${fmtMin(t.driving.minutes)} · 도보 ${fmtMin(t.walking.minutes)} · 대중교통 ${fmtMin(t.transit.minutes)}`;}
