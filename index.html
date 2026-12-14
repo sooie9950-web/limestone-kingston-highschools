@@ -11,6 +11,7 @@
 <meta property="og:url" content="https://sooie9950-web.github.io/limestone-kingston-highschools/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="캐나다 킹스턴 라임스톤 교육청 공립학교 25곳 총정리, 지도와 SLC 이동시간, 학년 계산">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:#F2F4F6;color:#191F28}
@@ -89,8 +90,7 @@ footer{color:#6B7684;font-size:14px;margin-top:40px;line-height:1.8}
 <section>
 <h2>지도에서 위치 확인</h2>
 <p class="note">학교 카드의 "지도에서 보기"를 누르거나 지도 마커를 선택하면, St. Lawrence College 킹스턴 캠퍼스까지 차량·도보·대중교통 시간과 거리를 보여줍니다. 이동시간은 SLC 출발 기준 조회값이며 대중교통은 시간표에 따라 달라질 수 있습니다.</p>
-<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="chip active" data-mode="d">🚗 차량</button><button class="chip" data-mode="w">🚶 도보</button><button class="chip" data-mode="r">🚌 대중교통</button></div>
-<iframe id="gmap" style="width:100%;height:460px;border:0;border-radius:24px" loading="lazy" src="https://maps.google.com/maps?q=Kingston%2C%20Ontario&z=12&output=embed"></iframe>
+<div id="map"></div>
 <div class="detail" id="detail">학교를 선택해 주세요.</div>
 </section>
 
@@ -131,6 +131,7 @@ footer{color:#6B7684;font-size:14px;margin-top:40px;line-height:1.8}
 </div>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const DATA = {"slc": {"name": "St. Lawrence College Kingston Campus", "address": "100 Portsmouth Ave, Kingston, ON, Canada", "lat": 44.22352, "lon": -76.52676}, "schools": [{"name": "Kingston Secondary School", "level": "secondary", "address": "145 Kirkpatrick St, Kingston, ON K7K 2P4, Canada", "lat": 44.25359, "lon": -76.50204, "travel": {"driving": {"minutes": 9, "km": 5.4}, "walking": {"minutes": 76, "km": 5.3}, "transit": {"minutes": 26, "km": 8.1}}, "img": "images/kss.jpg", "tags": ["IB", "프랑스어 몰입", "SHSM"], "feature": "Pre-IB·IB Diploma, 프랑스어 몰입, SHSM 5개 분야. 7~12학년 약 1,000명", "blog": "https://blog.naver.com/sooie420/224514876159", "grades": "7~12학년"}, {"name": "La Salle Secondary School", "level": "secondary", "address": "Colborne St, Kingston, ON K7K 1C8, Canada", "lat": 44.23476, "lon": -76.4914, "travel": {"driving": {"minutes": 7, "km": 4.1}, "walking": {"minutes": 57, "km": 4.0}, "transit": {"minutes": 22, "km": 5.9}}, "note": "주소 지오코딩 결과에 번지 없음", "img": "images/lasalle.jpg", "tags": ["SHSM"], "feature": "보건·건설·제조 SHSM, MSIP", "blog": "https://blog.naver.com/sooie420/224514876923", "grades": "9~12학년"}, {"name": "Frontenac Secondary School", "level": "secondary", "address": "1789 Bath Rd, Kingston, ON K7M 4Y3, Canada", "lat": 44.23719, "lon": -76.57684, "travel": {"driving": {"minutes": 8, "km": 6.6}, "walking": {"minutes": 80, "km": 5.6}, "transit": {"minutes": 19, "km": 6.9}}, "img": "images/frontenac.jpg", "tags": ["AP", "프랑스어 몰입", "SHSM"], "feature": "프랑스어 몰입과 AP, 비즈니스 SHSM", "blog": "https://blog.naver.com/sooie420/224514879850", "grades": "9~12학년"}, {"name": "Bayridge Secondary School", "level": "secondary", "address": "1059 Taylor-Kidd Blvd, Kingston, ON K7M 6J9, Canada", "lat": 44.25055, "lon": -76.5965, "travel": {"driving": {"minutes": 12, "km": 9.9}, "walking": {"minutes": 120, "km": 8.4}, "transit": {"minutes": 32, "km": 10.8}}, "img": "images/bayridge.jpg", "tags": ["ESL", "예술·컴퓨터"], "feature": "ESL A~E 단계, 교육청 유일 컴퓨터 프로그램(BCSP)", "blog": "https://blog.naver.com/sooie420/224514881592", "grades": "9~12학년"}, {"name": "LCVI (Loyalist Collegiate & Vocational Institute)", "level": "secondary", "address": "153 Van Order Dr, Kingston, ON K7M 1B9, Canada", "lat": 44.23846, "lon": -76.52051, "travel": {"driving": {"minutes": 4, "km": 2.3}, "walking": {"minutes": 30, "km": 2.1}, "transit": {"minutes": 10, "km": 3.4}}, "img": "images/lcvi.jpg", "tags": ["AP", "예술·컴퓨터"], "feature": "AP와 예술 프로그램", "blog": "https://blog.naver.com/sooie420/224514882385", "grades": "9~12학년"}, {"name": "Calvin Park Public School", "level": "elementary", "address": "153 Van Order Dr, Kingston, ON K7M 1B9, Canada", "lat": 44.23846, "lon": -76.52051, "travel": {"driving": {"minutes": 4, "km": 2.3}, "walking": {"minutes": 30, "km": 2.1}, "transit": {"minutes": 10, "km": 3.4}}, "note": "LCVI와 같은 건물", "img": "images/calvin-park.jpg", "feature": "LCVI와 같은 건물, Choices at 7 특화 프로그램(CORE·ATLAS·Challenge·LEAP)", "grades": "7~8학년 전용", "blog": "https://blog.naver.com/sooie420/224514883905", "size": "", "tags": ["7~8학년 전용"]}, {"name": "Winston Churchill Public School", "level": "elementary", "address": "530 Earl St, Kingston, ON K7L 2K3, Canada", "lat": 44.22928, "lon": -76.50396, "travel": {"driving": {"minutes": 5, "km": 2.8}, "walking": {"minutes": 36, "km": 2.5}, "transit": {"minutes": 13, "km": 2.9}}, "img": "images/winston-churchill.jpg", "feature": "영어 과정, 예술·체육과 특수교육 프로그램", "grades": "유치원(JK)~6학년", "blog": "https://blog.naver.com/sooie420/224514884585", "size": "", "tags": []}, {"name": "Rideau Heights Public School", "level": "elementary", "address": "77 MacCauley St, Kingston, ON K7K 2V8, Canada", "lat": 44.26523, "lon": -76.48171, "travel": {"driving": {"minutes": 12, "km": 9.2}, "walking": {"minutes": 110, "km": 7.7}, "transit": {"minutes": 48, "km": 12.9}}, "img": "images/rideau-heights.jpg", "feature": "커뮤니티 센터·공공도서관 연계, Shannon Park 인접", "grades": "유치원(JK)~8학년", "blog": "https://blog.naver.com/sooie420/224514885432", "size": "", "tags": []}, {"name": "École Maple Elementary School", "level": "elementary", "address": "529 St. Martha Street, Kingston, ON K7K 7C2, Canada", "lat": 44.26663, "lon": -76.4457, "travel": {"driving": {"minutes": 15, "km": 11.7}, "walking": {"minutes": 148, "km": 10.4}, "transit": {"minutes": 28, "km": 11.6}}, "img": "images/ecole-maple.jpg", "feature": "프랑스어 몰입 + 영어 과정 병행 듀얼 트랙", "grades": "유치원(JK)~6학년", "blog": "https://blog.naver.com/sooie420/224514886175", "size": "", "tags": ["프랑스어 몰입"]}, {"name": "Bayridge Public School", "level": "elementary", "address": "1066 Hudson Dr, Kingston, ON K7M 5K8, Canada", "lat": 44.24873, "lon": -76.59372, "travel": {"driving": {"minutes": 11, "km": 9.3}, "walking": {"minutes": 115, "km": 8.1}, "transit": {"minutes": 35, "km": 12.8}}, "img": "images/bayridge-public.jpg", "feature": "영어 과정, 스포츠·리더십, Bayridge Secondary 연계", "grades": "유치원(JK)~8학년", "blog": "https://blog.naver.com/sooie420/224514886852", "size": "250명 이상", "tags": []}, {"name": "James R. Henderson Public School", "level": "elementary", "address": "361 Roosevelt Dr, Kingston, ON K7M 4A8, Canada", "lat": 44.22923, "lon": -76.57528, "travel": {"driving": {"minutes": 7, "km": 5.6}, "walking": {"minutes": 92, "km": 6.4}, "transit": {"minutes": 15, "km": 5.6}}, "img": "images/henderson.jpg", "feature": "영어·프랑스어 몰입 듀얼 트랙", "grades": "유치원~8학년 (프랑스어 몰입 유치원~6학년)", "blog": "https://blog.naver.com/sooie420/224514887586", "size": "약 530명", "tags": ["프랑스어 몰입"]}, {"name": "Truedell Public School", "level": "elementary", "address": "641 Truedell Rd, Kingston, ON K7M 6W6, Canada", "lat": 44.24412, "lon": -76.58011, "travel": {"driving": {"minutes": 10, "km": 6.8}, "walking": {"minutes": 94, "km": 6.6}, "transit": {"minutes": 30, "km": 9.9}}, "img": "images/truedell.jpg", "feature": "영어 과정, Bayridge 학교군, 도보 통학 환경", "grades": "유치원(JK/SK)~8학년", "blog": "https://blog.naver.com/sooie420/224514888345", "size": "약 270명", "tags": []}, {"name": "John Graves Simcoe Public School", "level": "elementary", "address": "90 Wiley St, Kingston, ON K7K 5B4, Canada", "lat": 44.25988, "lon": -76.48959, "travel": {"driving": {"minutes": 11, "km": 8.0}, "walking": {"minutes": 107, "km": 7.5}, "transit": {"minutes": 45, "km": 10.8}}, "img": "images/simcoe.jpg", "feature": "소규모 학교, 다양한 방과후 클럽, MLL 지원", "grades": "유치원(JK/SK)~8학년", "blog": "https://blog.naver.com/sooie420/224514889038", "size": "약 200명", "tags": []}, {"name": "R.G. Sinclair Public School", "level": "elementary", "address": "19 Crerar Blvd, Kingston, ON K7M 3P7, Canada", "lat": 44.21647, "lon": -76.56942, "travel": {"driving": {"minutes": 6, "km": 4.2}, "walking": {"minutes": 108, "km": 7.6}, "transit": {"minutes": 12, "km": 4.4}}, "img": "images/sinclair.jpg", "feature": "영어 과정과 핵심 프랑스어(Core French)", "grades": "유치원(JK/SK)~8학년", "blog": "https://blog.naver.com/sooie420/224514890026", "size": "약 240명", "tags": []}, {"name": "Sydenham Public School", "level": "elementary", "address": "5 Clergy St E, Kingston, ON K7L 3H7, Canada", "lat": 44.22926, "lon": -76.48971, "travel": {"driving": {"minutes": 6, "km": 3.9}, "walking": {"minutes": 49, "km": 3.4}, "transit": {"minutes": 17, "km": 4.5}}, "img": "images/sydenham.jpg", "feature": "도심 소규모 학교, 1853년 역사, 소규모 학급", "grades": "유치원(JK·SK)~8학년", "blog": "https://blog.naver.com/sooie420/224514890637", "size": "약 135명", "tags": []}, {"name": "Welborne Avenue Public School", "level": "elementary", "address": "190 Welborne Ave, Kingston, ON K7M 4G3, Canada", "lat": 44.22234, "lon": -76.57962, "travel": {"driving": {"minutes": 7, "km": 5.4}, "walking": {"minutes": 107, "km": 7.5}, "transit": {"minutes": 26, "km": 5.3}}, "img": "images/welborne.jpg", "feature": "영어 과정, Core French, 스포츠(Wildcats), Frontenac 진학", "grades": "유치원(JK·SK)~8학년", "blog": "https://blog.naver.com/sooie420/224514891247", "size": "약 375명", "tags": []}, {"name": "Central Public School", "level": "elementary", "address": "237 Sydenham St, Kingston, ON K7K 3M3, Canada", "lat": 44.23414, "lon": -76.4865, "travel": {"driving": {"minutes": 8, "km": 4.3}, "walking": {"minutes": 61, "km": 4.3}, "transit": {"minutes": 22, "km": 5.3}}, "img": "images/central.jpg", "feature": "예술·체육, 환경 프로젝트(정원·퇴비)", "grades": "유치원(JK·SK)~8학년", "blog": "https://blog.naver.com/sooie420/224514891845", "size": "약 220명", "tags": []}, {"name": "Collins Bay Public School", "level": "elementary", "address": "4075 Bath Rd, Kingston, ON K7M 4Y6, Canada", "lat": 44.24088, "lon": -76.6119, "travel": {"driving": {"minutes": 11, "km": 9.5}, "walking": {"minutes": 124, "km": 8.6}, "transit": {"minutes": 52, "km": 15.2}}, "img": "images/collins-bay.jpg", "feature": "초소규모 학교, 인성교육 중심, 교내 돌봄", "grades": "유치원(JK/SK)~8학년", "blog": "https://blog.naver.com/sooie420/224514892369", "size": "약 90명", "tags": []}, {"name": "Polson Park Public School", "level": "elementary", "address": "165 Robert Wallace Dr, Kingston, ON K7M 1Y3, Canada", "lat": 44.23505, "lon": -76.53042, "travel": {"driving": {"minutes": 3, "km": 1.6}, "walking": {"minutes": 23, "km": 1.6}, "transit": {"minutes": 5, "km": 1.6}}, "img": "images/polson-park.jpg", "feature": "영어·프랑스어 몰입 듀얼 트랙", "grades": "JK~6학년", "blog": "https://blog.naver.com/sooie420/224514892883", "size": "420명", "tags": ["프랑스어 몰입"]}, {"name": "Molly Brant Elementary School", "level": "elementary", "address": "30 Lyons St, Kingston, ON K7K 0J5, Canada", "lat": 44.2548, "lon": -76.49992, "travel": {"driving": {"minutes": 10, "km": 7.2}, "walking": {"minutes": 80, "km": 5.6}, "transit": {"minutes": 31, "km": 8.7}}, "img": "images/molly-brant.jpg", "feature": "새 시설, 요리 예술실·기술실, 친환경 설계", "grades": "JK~8학년", "blog": "https://blog.naver.com/sooie420/224514893378", "size": "431명", "tags": []}, {"name": "Lancaster Drive Public School", "level": "elementary", "address": "1020 Lancaster Dr, Kingston, ON K7P 2R7, Canada", "lat": 44.25605, "lon": -76.5965, "travel": {"driving": {"minutes": 13, "km": 10.5}, "walking": {"minutes": 124, "km": 8.7}, "transit": {"minutes": 37, "km": 11.6}}, "img": "images/lancaster.jpg", "feature": "영어 정규 과정, 유치원~8학년 한 학교", "grades": "JK~8학년", "blog": "https://blog.naver.com/sooie420/224514893910", "size": "393명", "tags": []}, {"name": "Centennial Public School", "level": "elementary", "address": "120 Norman Rogers Dr, Kingston, ON K7M 2R2, Canada", "lat": 44.2317, "lon": -76.51983, "travel": {"driving": {"minutes": 3, "km": 1.6}, "walking": {"minutes": 22, "km": 1.5}, "transit": {"minutes": 9, "km": 2.0}}, "img": "images/centennial.jpg", "feature": "다문화 환경, 학부모 참여·소통 강조", "grades": "JK~6학년", "blog": "https://blog.naver.com/sooie420/224514894443", "size": "323명", "tags": []}, {"name": "Cataraqui Woods Elementary School", "level": "elementary", "address": "1255 Birchwood Dr, Kingston, ON K7P 2G6, Canada", "lat": 44.2676, "lon": -76.57967, "travel": {"driving": {"minutes": 12, "km": 8.4}, "walking": {"minutes": 118, "km": 8.2}, "transit": {"minutes": 36, "km": 16.2}}, "img": "images/cataraqui-woods.jpg", "feature": "인성·공동체 중심(We ROCK), 영어 정규 과정", "grades": "JK~8학년", "blog": "https://blog.naver.com/sooie420/224514894931", "size": "423명", "tags": []}, {"name": "École Rideau Public School", "level": "elementary", "address": "9 Dundas St, Kingston, ON K7L 1N2, Canada", "lat": 44.2351, "lon": -76.50477, "travel": {"driving": {"minutes": 6, "km": 3.1}, "walking": {"minutes": 40, "km": 2.8}, "transit": {"minutes": 24, "km": 3.5}}, "img": "images/ecole-rideau.jpg", "feature": "전 학년 조기 프랑스어 몰입, 영어 과정 없음", "grades": "유치원(JK·SK)~6학년", "blog": "https://blog.naver.com/sooie420/224514895476", "size": "약 450명", "tags": ["프랑스어 몰입"]}, {"name": "Lord Strathcona Public School", "level": "elementary", "address": "251 McMahon Ave, Kingston, ON K7M 3H4, Canada", "lat": 44.25027, "lon": -76.52263, "travel": {"driving": {"minutes": 7, "km": 4.5}, "walking": {"minutes": 50, "km": 3.5}, "transit": {"minutes": 19, "km": 6.6}}, "img": "images/lord-strathcona.jpg", "feature": "포용·다양성 중심 소규모 학교, Calvin Park 진학", "grades": "유치원(JK·SK)~6학년", "blog": "https://blog.naver.com/sooie420/224514896049", "size": "200명 이상", "tags": []}]};
 let level='elementary', filter='전체', selected=null;
@@ -170,21 +171,52 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
   t.classList.add('active');level=t.dataset.level;filter='전체';renderFilters();renderGrid();
 });
+const map=L.map('map').setView([44.24,-76.52],12);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri',maxZoom:19}).addTo(map);
 const slc=DATA.slc;
-let travelMode='d';
-function googleRoute(s){
-  const url=`https://maps.google.com/maps?saddr=${s.lat},${s.lon}&daddr=${slc.lat},${slc.lon}&dirflg=${travelMode}&output=embed`;
-  document.getElementById('gmap').src=url;
-}
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');travelMode=b.dataset.mode;
-  const cur=DATA.schools.find(x=>x.name===selected);
-  if(cur)googleRoute(cur);
+function pinIcon(img,bg,size){return L.divIcon({className:'',html:`<div style="width:${size}px;height:${size}px;background:${bg};border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><img src="${img}" style="transform:rotate(45deg);width:${size*0.62}px;height:${size*0.62}px;object-fit:contain"></div>`,iconSize:[size,size],iconAnchor:[size/2,size],popupAnchor:[0,-size]});}
+L.marker([slc.lat,slc.lon],{icon:pinIcon('images/icons/cap.png','#191F28',46),zIndexOffset:1000}).addTo(map).bindPopup('<b>St. Lawrence College</b><br>'+slc.address);
+const markers={};
+DATA.schools.forEach(s=>{
+  const m=L.marker([s.lat,s.lon],{icon:pinIcon(s.level==='secondary'?'images/icons/school.png':'images/icons/backpack.png',s.level==='secondary'?'#F04452':'#3182F6',38)}).addTo(map);
+  m.bindPopup('<b>'+s.name+'</b><br>'+travelLine(s));
+  m.on('click',()=>selectSchool(s,false));
+  markers[s.name]=m;
 });
+let routeLayer=null, routeBadge=null;
+async function drawRoute(s){
+  if(routeLayer){map.removeLayer(routeLayer);routeLayer=null;}
+  if(routeBadge){map.removeControl(routeBadge);routeBadge=null;}
+  const group=L.layerGroup();
+  // 대중교통: 점선 직선
+  routeLayer=group.addTo(map);
+  try{
+    const url=`https://router.project-osrm.org/route/v1/driving/${s.lon},${s.lat};${slc.lon},${slc.lat}?overview=full&geometries=geojson`;
+    const r=await fetch(url); const j=await r.json();
+    if(j.routes&&j.routes[0]){
+      const coords=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
+      L.polyline(coords,{color:'#F04452',weight:9,opacity:.22,lineCap:'round'}).addTo(group);
+      L.polyline(coords,{color:'#F04452',weight:5,opacity:1,lineCap:'round'}).addTo(group);
+      map.fitBounds(L.latLngBounds(coords).pad(0.15));
+    }
+  }catch(e){ map.fitBounds(L.latLngBounds([[s.lat,s.lon],[slc.lat,slc.lon]]).pad(0.2)); }
+  const t=s.travel;
+  routeBadge=L.control({position:'bottomleft'});
+  routeBadge.onAdd=()=>{const d=L.DomUtil.create('div');
+    d.style.cssText='background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 8px 24px rgba(0,0,0,.14);font-family:Pretendard,sans-serif;line-height:1.6';
+    const ic=(src)=>`<img src="${src}" style="width:26px;height:26px;vertical-align:-7px;margin-right:6px">`;
+    d.innerHTML=`<div style="font-weight:800;font-size:16px">${s.name}</div>
+    <div style="font-size:13px;color:#6B7684;margin-bottom:8px">${s.grades||''} · St. Lawrence College까지</div>
+    <div style="font-size:15px;color:#333D4B">${ic('images/icons/car.png')}차량 <b style="color:#F04452">${fmtMin(t.driving.minutes)}</b> · ${t.driving.km}km</div>
+    <div style="font-size:15px;color:#333D4B">${ic('images/icons/walk.png')}도보 <b>${fmtMin(t.walking.minutes)}</b> · ${t.walking.km}km</div>
+    <div style="font-size:15px;color:#333D4B">${ic('images/icons/bus.png')}대중교통 <b>${fmtMin(t.transit.minutes)}</b> · ${t.transit.km}km</div>`;
+    return d;};
+  routeBadge.addTo(map);
+}
 function selectSchool(s,scroll){
   selected=s.name;renderGrid();
-  googleRoute(s);
+  drawRoute(s);
+  markers[s.name].openPopup();
   const t=s.travel;
   document.getElementById('detail').innerHTML=`<h3>${s.name}</h3>
     <div>${s.address||''}</div><div class="meta">${s.grades||''} · ${s.feature||''}</div>
@@ -194,7 +226,7 @@ function selectSchool(s,scroll){
       <div><img src="images/icons/bus.png" style="width:44px;height:44px"><br>대중교통<br><b>${fmtMin(t.transit.minutes)}</b><br>${t.transit.km}km</div>
     </div>
     <p style="margin-top:14px"><a href="${s.blog}" target="_blank" rel="noopener">블로그 안내 글 보기</a></p>`;
-  if(scroll)document.getElementById('gmap').scrollIntoView({behavior:'smooth'});
+  if(scroll)document.getElementById('map').scrollIntoView({behavior:'smooth'});
 }
 const modal=document.getElementById('gradeModal');
 document.getElementById('openGrade').onclick=()=>modal.classList.add('open');
