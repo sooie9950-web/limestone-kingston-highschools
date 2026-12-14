@@ -16,6 +16,8 @@ secondary_meta = {
 
 schools = []
 for s in data["schools"]:
+    if s["name"] == "KCVI":
+        continue
     item = dict(s)
     if s["level"] == "secondary":
         meta = secondary_meta.get(s["name"], {})
@@ -53,7 +55,7 @@ html = """<!DOCTYPE html>
 <title>킹스턴 라임스톤 학교 총정리</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="킹스턴 라임스톤 학교 총정리">
-<meta property="og:description" content="캐나다 킹스턴 공립고등학교 6곳과 초등학교 20곳을 프로그램별로 비교하고, 지도에서 위치와 St. Lawrence College까지 이동시간까지 확인할 수 있어요.">
+<meta property="og:description" content="캐나다 킹스턴 공립고등학교 5곳과 초등학교 20곳을 프로그램별로 비교하고, 지도에서 위치와 St. Lawrence College까지 이동시간까지 확인할 수 있어요.">
 <meta property="og:image" content="https://sooie9950-web.github.io/limestone-kingston-highschools/images/kss.jpg">
 <meta property="og:url" content="https://sooie9950-web.github.io/limestone-kingston-highschools/">
 <meta name="twitter:card" content="summary_large_image">
@@ -123,12 +125,12 @@ footer{color:#6B7684;font-size:14px;margin-top:40px;line-height:1.8}
 <div class="wrap">
 <header>
 <h1>킹스턴 라임스톤 학교 총정리</h1>
-<p class="sub">캐나다 온타리오주 킹스턴 공립고등학교 6곳과 초등학교 20곳을 프로그램별로 비교했어요. 지도에서 위치와 St. Lawrence College까지 이동시간도 확인할 수 있습니다.</p>
+<p class="sub">캐나다 온타리오주 킹스턴 공립고등학교 5곳과 초등학교 20곳을 프로그램별로 비교했어요. 지도에서 위치와 St. Lawrence College까지 이동시간도 확인할 수 있습니다.</p>
 </header>
 <div class="banner"><b>먼저 알아두세요.</b> 국제학생 학교 배정은 홈스테이 주소가 속한 학군을 기준으로 이뤄져서, 희망 학교를 요청할 수는 있어도 보장은 되지 않습니다. 학비와 홈스테이 확정 수치는 신청 시점에 확인이 필요합니다.</div>
 
 <div class="tabs">
-<button class="tab active" data-level="secondary">고등학교 6곳</button>
+<button class="tab active" data-level="secondary">고등학교 5곳</button>
 <button class="tab" data-level="elementary">초등학교 20곳</button>
 </div>
 <div class="filters" id="filters"></div>
