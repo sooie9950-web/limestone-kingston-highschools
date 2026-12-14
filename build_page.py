@@ -61,61 +61,61 @@ html = """<!DOCTYPE html>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:#F7F9FC;color:#1A2332}
-.topbar{height:6px;background:#1D4E89}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:#F2F4F6;color:#191F28}
+.topbar{display:none}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px 96px}
-header{padding:36px 0 8px}h1{font-size:clamp(28px,5vw,44px);font-weight:800;margin:0 0 10px;letter-spacing:-.02em}
-.sub{color:#5B6B82;font-size:17px;line-height:1.6;margin:0}
-.banner{background:#FFF4E5;border:1px solid #F2D8AE;border-radius:14px;padding:16px 18px;margin:20px 0;line-height:1.65}
+header{padding:36px 0 8px}h1{font-size:clamp(30px,5.5vw,46px);font-weight:800;letter-spacing:-.03em;margin:0 0 10px;letter-spacing:-.02em}
+.sub{color:#6B7684;font-size:17px;line-height:1.6;margin:0}
+.banner{background:#FFF4E5;border:1px solid #F2D8AE;border-radius:20px;padding:16px 18px;margin:20px 0;line-height:1.65}
 .banner b{color:#8A5A00}
 .tabs{display:flex;gap:8px;margin:24px 0 12px;flex-wrap:wrap}
-.tab{border:1px solid #E2E8F0;background:#fff;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
-.tab.active{background:#1D4E89;color:#fff;border-color:#1D4E89}
+.tab{border:1px solid #E5E8EB;background:#fff;border-radius:999px;padding:10px 20px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.tab.active{background:#3182F6;color:#fff;border-color:#3182F6}
 .filters{position:sticky;top:0;background:#F7F9FC;padding:10px 0;z-index:500;display:flex;gap:8px;overflow-x:auto;align-items:center}
-.chip{white-space:nowrap;border:1px solid #E2E8F0;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-family:inherit;font-weight:600}
-.chip.active{background:#1D4E89;color:#fff}
-.count{color:#5B6B82;white-space:nowrap;font-size:14px}
+.chip{white-space:nowrap;border:1px solid #E5E8EB;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-family:inherit;font-weight:600}
+.chip.active{background:#3182F6;color:#fff}
+.count{color:#6B7684;white-space:nowrap;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:14px}
-.card{background:#fff;border:1px solid #E2E8F0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card.selected{outline:3px solid #1D4E89}
-.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#EAF1F8}
+.card{background:#fff;border:none;box-shadow:0 2px 12px rgba(0,0,0,.05);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card.selected{outline:3px solid #3182F6}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#E8F3FF}
 .card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{margin:0;font-size:19px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{background:#EAF1F8;color:#1D4E89;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.tag{background:#E8F3FF;color:#3182F6;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
 .tag.red{background:#FDECEC;color:#D80621}
-.feature{color:#5B6B82;line-height:1.55;margin:0}
-.meta{font-size:14px;color:#5B6B82}
+.feature{color:#6B7684;line-height:1.55;margin:0}
+.meta{font-size:14px;color:#6B7684}
 .travel{font-size:14px;background:#F7F9FC;border-radius:10px;padding:10px 12px;line-height:1.7}
 .actions{display:flex;gap:8px;margin-top:auto}
 .btn{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:11px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px}
-.btn.primary{background:#1D4E89;color:#fff;border:none}
-.btn.ghost{background:#fff;color:#1D4E89;border:1px solid #1D4E89}
+.btn.primary{background:#3182F6;color:#fff;border:none}
+.btn.ghost{background:#fff;color:#3182F6;border:1px solid #3182F6}
 section{margin-top:44px}h2{font-size:26px;font-weight:800}
-#map{height:460px;border-radius:18px;border:1px solid #E2E8F0;z-index:0}
-.detail{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:20px;margin-top:16px;line-height:1.7}
+#map{height:460px;border-radius:24px;border:1px solid #E5E8EB;z-index:0}
+.detail{background:#fff;border:none;box-shadow:0 2px 12px rgba(0,0,0,.05);border-radius:24px;padding:20px;margin-top:16px;line-height:1.7}
 .detail h3{margin:0 0 6px;font-size:22px}
 .travelgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
-.travelgrid div{background:#F7F9FC;border-radius:14px;padding:14px}
-.travelgrid b{font-size:22px;color:#1D4E89}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
-th,td{padding:12px;border-bottom:1px solid #E2E8F0;text-align:left;font-size:15px}
-.tablewrap{overflow-x:auto;border:1px solid #E2E8F0;border-radius:14px}
+.travelgrid div{background:#F7F9FC;border-radius:20px;padding:14px}
+.travelgrid b{font-size:22px;color:#3182F6}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden}
+th,td{padding:12px;border-bottom:1px solid #E5E8EB;text-align:left;font-size:15px}
+.tablewrap{overflow-x:auto;border:1px solid #E5E8EB;border-radius:20px}
 td:first-child,th:first-child{position:sticky;left:0;background:#fff;font-weight:700}
-.checklist{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:20px 24px;line-height:1.9}
-.cta{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E2E8F0;padding:12px 16px;display:flex;gap:10px;z-index:1000}
-.cta a,.cta button{flex:1;text-align:center;border-radius:14px;padding:14px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;font-family:inherit}
+.checklist{background:#fff;border:none;box-shadow:0 2px 12px rgba(0,0,0,.05);border-radius:24px;padding:20px 24px;line-height:1.9}
+.cta{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E5E8EB;padding:12px 16px;display:flex;gap:10px;z-index:1000}
+.cta a,.cta button{flex:1;text-align:center;border-radius:20px;padding:14px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;font-family:inherit}
 .cta .kakao{background:#FEE500;color:#191919}
-.cta .grade{background:#1D4E89;color:#fff;border:none}
+.cta .grade{background:#3182F6;color:#fff;border:none}
 .modal{display:none;position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:2000;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
 .modalbox{background:#fff;border-radius:20px;max-width:480px;width:100%;padding:26px;max-height:90vh;overflow:auto}
 .modalbox h3{margin:0 0 14px;font-size:22px}
 .modalbox label{display:block;font-weight:700;margin:14px 0 6px}
-.modalbox input,.modalbox select{width:100%;padding:12px;border:1px solid #E2E8F0;border-radius:12px;font-size:16px;font-family:inherit}
-.result{background:#EAF1F8;border-radius:14px;padding:16px;margin-top:18px;line-height:1.75;display:none}
-.note{color:#5B6B82;font-size:14px;line-height:1.7}
-footer{color:#5B6B82;font-size:14px;margin-top:40px;line-height:1.8}
+.modalbox input,.modalbox select{width:100%;padding:12px;border:1px solid #E5E8EB;border-radius:12px;font-size:16px;font-family:inherit}
+.result{background:#E8F3FF;border-radius:20px;padding:16px;margin-top:18px;line-height:1.75;display:none}
+.note{color:#6B7684;font-size:14px;line-height:1.7}
+footer{color:#6B7684;font-size:14px;margin-top:40px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -219,27 +219,57 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   t.classList.add('active');level=t.dataset.level;filter='전체';renderFilters();renderGrid();
 });
 const map=L.map('map').setView([44.24,-76.52],12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',maxZoom:19}).addTo(map);
 const slc=DATA.slc;
-L.marker([slc.lat,slc.lon]).addTo(map).bindPopup('<b>St. Lawrence College</b><br>'+slc.address);
+function pinIcon(emoji,bg,size){return L.divIcon({className:'',html:`<div style="width:${size}px;height:${size}px;background:${bg};border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center"><span style="transform:rotate(45deg);font-size:${size*0.45}px">${emoji}</span></div>`,iconSize:[size,size],iconAnchor:[size/2,size],popupAnchor:[0,-size]});}
+L.marker([slc.lat,slc.lon],{icon:pinIcon('🎓','#191F28',44),zIndexOffset:1000}).addTo(map).bindPopup('<b>St. Lawrence College</b><br>'+slc.address);
 const markers={};
 DATA.schools.forEach(s=>{
-  const m=L.circleMarker([s.lat,s.lon],{radius:8,color:'#1D4E89',fillColor:s.level==='secondary'?'#D80621':'#1D4E89',fillOpacity:.85}).addTo(map);
+  const m=L.marker([s.lat,s.lon],{icon:pinIcon(s.level==='secondary'?'🏫':'🎒',s.level==='secondary'?'#F04452':'#3182F6',34)}).addTo(map);
   m.bindPopup('<b>'+s.name+'</b><br>'+travelLine(s));
   m.on('click',()=>selectSchool(s,false));
   markers[s.name]=m;
 });
+let routeLayer=null, routeBadge=null;
+async function drawRoute(s){
+  if(routeLayer){map.removeLayer(routeLayer);routeLayer=null;}
+  if(routeBadge){map.removeControl(routeBadge);routeBadge=null;}
+  const group=L.layerGroup();
+  // 대중교통: 점선 직선
+  L.polyline([[s.lat,s.lon],[slc.lat,slc.lon]],{color:'#8B95A1',weight:3,dashArray:'2 8',opacity:.9}).addTo(group);
+  routeLayer=group.addTo(map);
+  try{
+    const url=`https://router.project-osrm.org/route/v1/driving/${s.lon},${s.lat};${slc.lon},${slc.lat}?overview=full&geometries=geojson`;
+    const r=await fetch(url); const j=await r.json();
+    if(j.routes&&j.routes[0]){
+      const coords=j.routes[0].geometry.coordinates.map(c=>[c[1],c[0]]);
+      L.polyline(coords,{color:'#3182F6',weight:7,opacity:.25,lineCap:'round'}).addTo(group);
+      L.polyline(coords,{color:'#3182F6',weight:4,opacity:1,lineCap:'round'}).addTo(group);
+      map.fitBounds(L.latLngBounds(coords).pad(0.15));
+    }
+  }catch(e){ map.fitBounds(L.latLngBounds([[s.lat,s.lon],[slc.lat,slc.lon]]).pad(0.2)); }
+  const t=s.travel;
+  routeBadge=L.control({position:'bottomleft'});
+  routeBadge.onAdd=()=>{const d=L.DomUtil.create('div');
+    d.style.cssText='background:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 8px 24px rgba(0,0,0,.14);font-family:Pretendard,sans-serif;line-height:1.6';
+    d.innerHTML=`<div style="font-weight:800;font-size:15px">🎓 St. Lawrence College까지</div>
+    <div style="font-size:14px;color:#333D4B">🚗 차량 <b style="color:#3182F6">${fmtMin(t.driving.minutes)}</b> · ${t.driving.km}km</div>
+    <div style="font-size:14px;color:#333D4B">🚶 도보 <b>${fmtMin(t.walking.minutes)}</b> · ${t.walking.km}km</div>
+    <div style="font-size:14px;color:#333D4B">🚌 대중교통 <b>${fmtMin(t.transit.minutes)}</b> · ${t.transit.km}km</div>`;
+    return d;};
+  routeBadge.addTo(map);
+}
 function selectSchool(s,scroll){
   selected=s.name;renderGrid();
-  map.setView([s.lat,s.lon],14);
+  drawRoute(s);
   markers[s.name].openPopup();
   const t=s.travel;
   document.getElementById('detail').innerHTML=`<h3>${s.name}</h3>
     <div>${s.address||''}</div><div class="meta">${s.grades||''} · ${s.feature||''}</div>
     <div class="travelgrid">
-      <div>차량<br><b>${fmtMin(t.driving.minutes)}</b><br>${t.driving.km}km</div>
-      <div>도보<br><b>${fmtMin(t.walking.minutes)}</b><br>${t.walking.km}km</div>
-      <div>대중교통<br><b>${fmtMin(t.transit.minutes)}</b><br>${t.transit.km}km</div>
+      <div>🚗 차량<br><b>${fmtMin(t.driving.minutes)}</b><br>${t.driving.km}km</div>
+      <div>🚶 도보<br><b>${fmtMin(t.walking.minutes)}</b><br>${t.walking.km}km</div>
+      <div>🚌 대중교통<br><b>${fmtMin(t.transit.minutes)}</b><br>${t.transit.km}km</div>
     </div>
     <p style="margin-top:14px"><a href="${s.blog}" target="_blank" rel="noopener">블로그 안내 글 보기</a></p>`;
   if(scroll)document.getElementById('map').scrollIntoView({behavior:'smooth'});
